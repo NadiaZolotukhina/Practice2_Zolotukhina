@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ветеринарна клініка «Друзі Тварин»</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Ветеринарна клініка «Друзі Тварин»</h1>
+        <nav>
+            <a href="index.html">Головна</a>
+            <a href="about.html">Про клініку</a>
+            <a href="services.html">Послуги</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Наші пацієнти та їхні власники</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Кличка (Pet)</th>
+                        <th>Вид тварини</th>
+                        <th>Власник (Owner)</th>
+                        <th>Телефон</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Барсик</td>
+                        <td>Кіт</td>
+                        <td>Коваленко Олена</td>
+                        <td>+380671112233</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Рекс</td>
+                        <td>Собака</td>
+                        <td>Бондаренко Ігор</td>
+                        <td>+380502223344</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Кеша</td>
+                        <td>Папуга</td>
+                        <td>Шевченко Марія</td>
+                        <td>+380933334455</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Сніжок</td>
+                        <td>Кролик</td>
+                        <td>Мельник Андрій</td>
+                        <td>+380974445566</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Луна</td>
+                        <td>Кішка</td>
+                        <td>Ткаченко Ірина</td>
+                        <td>+380635556677</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Запис на прийом до лікаря</h2>
+            <form action="https://httpbin.org/post" method="POST">
+                <label>Ім'я та прізвище власника (Owner):
+                    <input type="text" name="owner_name" required minlength="3" placeholder="Наприклад: Іваненко Петро">
+                </label>
+
+                <label>Телефон власника:
+                    <input type="tel" name="owner_phone" required pattern="\+380[0-9]{9}" placeholder="+380671234567">
+                </label>
+
+                <label>Кличка тварини (Pet):
+                    <input type="text" name="pet_name" required placeholder="Наприклад: Мурчик">
+                </label>
+
+                <label>Вид тварини:
+                    <select name="pet_species" required>
+                        <option value="cat">Кіт</option>
+                        <option value="dog">Собака</option>
+                        <option value="bird">Птах</option>
+                        <option value="other">Інше</option>
+                    </select>
+                </label>
+
+                <label>Вік тварини (років):
+                    <input type="number" name="pet_age" min="0" max="30" required value="1">
+                </label>
+
+                <label>Причина звернення:
+                    <textarea name="visit_reason" rows="3" placeholder="Опишіть симптоми або плановий огляд..."></textarea>
+                </label>
+
+                <button type="submit">Записатися на прийом</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Ветеринарна клініка «Друзі Тварин» | Звичайний проєкт для практики</p>
+    </footer>
+
+</body>
+</html>
