@@ -1,0 +1,8 @@
+﻿@page "{year:int:range(2000,2030)}"
+@model VetClinic.Pages.Pets.ArchiveModel
+@{
+    ViewData["Title"] = "Архів пацієнтів";
+}
+
+<h1>@ViewData["Title"] за @Model.Year рік</h1>
+<p>Відображаються архівні записи ветеринарної клініки «Друзі Тварин» за обраний рік (допустимий діапазон: 2000–2030).</p> 

@@ -1,0 +1,57 @@
+﻿@page
+@model VetClinic.Pages.Pets.IndexModel
+@{
+    ViewData["Title"] = "Наші пацієнти";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p>Реєстр пацієнтів та їхніх власників ветеринарної клініки «Друзі Тварин».</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Кличка (Pet)</th>
+            <th>Вид тварини</th>
+            <th>Власник (Owner)</th>
+            <th>Телефон</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>Барсик</td>
+            <td>Кіт</td>
+            <td><a asp-page="/Owners/Info" asp-route-name="Коваленко Олена">Коваленко Олена</a></td>
+            <td>+380671112233</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Рекс</td>
+            <td>Собака</td>
+            <td><a asp-page="/Owners/Info" asp-route-name="Бондаренко Ігор">Бондаренко Ігор</a></td>
+            <td>+380502223344</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Кеша</td>
+            <td>Папуга</td>
+            <td><a asp-page="/Owners/Info" asp-route-name="Шевченко Марія">Шевченко Марія</a></td>
+            <td>+380933334455</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Сніжок</td>
+            <td>Кролик</td>
+            <td><a asp-page="/Owners/Info" asp-route-name="Мельник Андрій">Мельник Андрій</a></td>
+            <td>+380974445566</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Луна</td>
+            <td>Кішка</td>
+            <td><a asp-page="/Owners/Info" asp-route-name="Ткаченко Ірина">Ткаченко Ірина</a></td>
+            <td>+380635556677</td>
+        </tr>
+    </tbody>
+</table>

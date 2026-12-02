@@ -1,0 +1,16 @@
+﻿@page "{name?}"
+@model VetClinic.Pages.Owners.InfoModel
+@{
+    ViewData["Title"] = "Інформація про власника";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (string.IsNullOrWhiteSpace(Model.OwnerName))
+{
+    <p class="alert alert-info">Підказка: вкажіть ім'я власника в адресному рядку, наприклад: <strong>/Owners/Info/Олена</strong></p>
+}
+else
+{
+    <p class="alert alert-success">Інформація про: <strong>@Model.OwnerName</strong></p>
+}
