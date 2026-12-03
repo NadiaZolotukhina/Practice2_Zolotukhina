@@ -1,0 +1,24 @@
+﻿@model Pet
+
+<div class="card h-100 shadow-sm pet-card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5 class="card-title mb-0">@Model.Name</h5>
+            @if (Model.IsBaby)
+            {
+                <span class="badge bg-info text-dark">Малюк</span>
+            }
+        </div>
+        <h6 class="card-subtitle mb-3 text-muted">@Model.Species</h6>
+        <p class="card-text mb-1">
+            <strong>Власник:</strong>
+            <a asp-page="/Owners/Info" asp-route-name="@Model.OwnerName">@Model.OwnerName</a>
+        </p>
+        <p class="card-text mb-1">
+            <strong>Дата народження:</strong> @Model.BirthDate.ToString("dd.MM.yyyy")
+        </p>
+        <p class="card-text mb-0">
+            <strong>Вага:</strong> @Model.Weight.ToString("N2") кг
+        </p>
+    </div>
+</div>

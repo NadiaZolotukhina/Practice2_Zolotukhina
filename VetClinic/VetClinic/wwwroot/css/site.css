@@ -29,3 +29,18 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Мій власний стиль ветеринарної клініки «Друзі Тварин» */
+h1, .h3 {
+    color: #14532d;
+}
+
+.pet-card {
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .pet-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 0.5rem 1rem rgba(25, 135, 84, 0.15) !important;
+    }

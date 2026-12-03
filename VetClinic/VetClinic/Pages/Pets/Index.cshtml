@@ -2,56 +2,67 @@
 @model VetClinic.Pages.Pets.IndexModel
 @{
     ViewData["Title"] = "Наші пацієнти";
+    string view = Request.Query["view"] == "cards" ? "cards" : "table";
 }
 
-<h1>@ViewData["Title"]</h1>
-<p>Реєстр пацієнтів та їхніх власників ветеринарної клініки «Друзі Тварин».</p>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h1 class="h3 mb-0">Наші пацієнти (@Model.Pets.Count)</h1>
+    <div class="btn-group" role="group" aria-label="Перемикач вигляду">
+        <a class="btn btn-outline-success @(view == "table" ? "active" : "")" asp-route-view="table">Таблиця</a>
+        <a class="btn btn-outline-success @(view == "cards" ? "active" : "")" asp-route-view="cards">Картки</a>
+    </div>
+</div>
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Кличка (Pet)</th>
-            <th>Вид тварини</th>
-            <th>Власник (Owner)</th>
-            <th>Телефон</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>1</td>
-            <td>Барсик</td>
-            <td>Кіт</td>
-            <td><a asp-page="/Owners/Info" asp-route-name="Коваленко Олена">Коваленко Олена</a></td>
-            <td>+380671112233</td>
-        </tr>
-        <tr>
-            <td>2</td>
-            <td>Рекс</td>
-            <td>Собака</td>
-            <td><a asp-page="/Owners/Info" asp-route-name="Бондаренко Ігор">Бондаренко Ігор</a></td>
-            <td>+380502223344</td>
-        </tr>
-        <tr>
-            <td>3</td>
-            <td>Кеша</td>
-            <td>Папуга</td>
-            <td><a asp-page="/Owners/Info" asp-route-name="Шевченко Марія">Шевченко Марія</a></td>
-            <td>+380933334455</td>
-        </tr>
-        <tr>
-            <td>4</td>
-            <td>Сніжок</td>
-            <td>Кролик</td>
-            <td><a asp-page="/Owners/Info" asp-route-name="Мельник Андрій">Мельник Андрій</a></td>
-            <td>+380974445566</td>
-        </tr>
-        <tr>
-            <td>5</td>
-            <td>Луна</td>
-            <td>Кішка</td>
-            <td><a asp-page="/Owners/Info" asp-route-name="Ткаченко Ірина">Ткаченко Ірина</a></td>
-            <td>+380635556677</td>
-        </tr>
-    </tbody>
-</table>
+@if (Model.Pets.Count == 0)
+{
+    <p class="alert alert-info">Записів немає.</p>
+}
+else if (view == "cards")
+{
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        @foreach (var pet in Model.Pets)
+        {
+            <div class="col">
+                <partial name="_PetCard" model="pet" />
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-success">
+                <tr>
+                    <th>ID</th>
+                    <th>Кличка</th>
+                    <th>Вид</th>
+                    <th>Власник</th>
+                    <th>Дата народження</th>
+                    <th class="text-end">Вага (кг)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var pet in Model.Pets)
+                {
+                    <tr>
+                        <td>@pet.Id</td>
+                        <td>
+                            <strong>@pet.Name</strong>
+                            @if (pet.IsBaby)
+                            {
+                                <span class="badge bg-info text-dark ms-1">Малюк</span>
+                            }
+                        </td>
+                        <td>@pet.Species</td>
+                        <td>
+                            <a asp-page="/Owners/Info" asp-route-name="@pet.OwnerName">@pet.OwnerName</a>
+                        </td>
+                        <td>@pet.BirthDate.ToString("dd.MM.yyyy")</td>
+                        <td class="text-end">@pet.Weight.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
