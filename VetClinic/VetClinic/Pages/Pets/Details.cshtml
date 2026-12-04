@@ -1,0 +1,39 @@
+﻿@page "{id:int}"
+@model VetClinic.Pages.Pets.DetailsModel
+@{
+    ViewData["Title"] = "Деталі пацієнта";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">
+        @Model.Pet.Name
+        @if (Model.Pet.IsBaby)
+        {
+            <span class="badge bg-info text-dark ms-2">Малюк</span>
+        }
+    </h1>
+    <a asp-page="Index" class="btn btn-outline-secondary">До списку</a>
+</div>
+
+<div class="card shadow-sm col-md-6">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-5">ID пацієнта</dt>
+            <dd class="col-sm-7">@Model.Pet.Id</dd>
+
+            <dt class="col-sm-5">Вид тварини</dt>
+            <dd class="col-sm-7">@Model.Pet.Species</dd>
+
+            <dt class="col-sm-5">Власник</dt>
+            <dd class="col-sm-7">
+                <a asp-page="/Owners/Info" asp-route-name="@Model.Pet.OwnerName">@Model.Pet.OwnerName</a>
+            </dd>
+
+            <dt class="col-sm-5">Дата народження</dt>
+            <dd class="col-sm-7">@Model.Pet.BirthDate.ToString("dd.MM.yyyy")</dd>
+
+            <dt class="col-sm-5">Вага</dt>
+            <dd class="col-sm-7">@Model.Pet.Weight.ToString("N2") кг</dd>
+        </dl>
+    </div>
+</div>
