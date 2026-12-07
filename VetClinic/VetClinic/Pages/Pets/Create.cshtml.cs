@@ -7,7 +7,11 @@ namespace VetClinic.Pages.Pets;
 public class CreateModel : PageModel
 {
     [BindProperty]
-    public Pet Pet { get; set; } = new() { BirthDate = DateTime.Today.AddMonths(-6) };
+    public Pet Pet { get; set; } = new()
+    {
+        BirthDate = DateTime.Today.AddMonths(-6),
+        Weight = 1.00m
+    };
 
     public void OnGet()
     {
@@ -15,25 +19,34 @@ public class CreateModel : PageModel
 
     public IActionResult OnPost()
     {
-        if (string.IsNullOrWhiteSpace(Pet.Name))
+        if (!ModelState.IsValid)
         {
-            ModelState.AddModelError("Pet.Name", "Вкажіть кличку тварини.");
+            return Page();
         }
 
-        if (string.IsNullOrWhiteSpace(Pet.OwnerName))
+        if (Pet.BirthDate.Date > DateTime.Today)
         {
-            ModelState.AddModelError("Pet.OwnerName", "Вкажіть власника.");
+            ModelState.AddModelError("Pet.BirthDate", "Дата народження не може бути в майбутньому.");
         }
 
-        if (Pet.Weight <= 0)
+        bool duplicateExists = PetStore.GetAll().Any(p =>
+            p.Name.Trim().Equals(Pet.Name.Trim(), StringComparison.OrdinalIgnoreCase) &&
+            p.OwnerName.Trim().Equals(Pet.OwnerName.Trim(), StringComparison.OrdinalIgnoreCase));
+
+        if (duplicateExists)
         {
-            ModelState.AddModelError("Pet.Weight", "Вага тварини повинна бути більшою за 0.");
+            ModelState.AddModelError(string.Empty,
+                $"Пацієнт «{Pet.Name.Trim()}» у власника {Pet.OwnerName.Trim()} уже зареєстрований.");
         }
 
         if (!ModelState.IsValid)
         {
             return Page();
         }
+
+        Pet.Name = Pet.Name.Trim();
+        Pet.OwnerName = Pet.OwnerName.Trim();
+        Pet.Species = Pet.Species.Trim();
 
         PetStore.Add(Pet);
         TempData["Message"] = $"Пацієнта «{Pet.Name}» ({Pet.Species}) успішно додано.";
