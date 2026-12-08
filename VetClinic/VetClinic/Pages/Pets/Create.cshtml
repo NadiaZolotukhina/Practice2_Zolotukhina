@@ -33,9 +33,8 @@
             </div>
 
             <div class="mb-3">
-                <label asp-for="Pet.OwnerName" class="form-label"></label> <span class="text-danger">*</span>
-                <input asp-for="Pet.OwnerName" class="form-control" placeholder="Прізвище Ім'я" />
-                <span asp-validation-for="Pet.OwnerName" class="text-danger small"></span>
+                <label asp-for="Pet.OwnerId" class="form-label"></label> @* Тимчасово ID власника (1–3) до Дня 7 *@
+                <input asp-for="Pet.OwnerId" type="number" class="form-control" value="1" />
             </div>
 
             <div class="row">

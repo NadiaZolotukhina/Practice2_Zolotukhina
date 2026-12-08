@@ -12,7 +12,8 @@
         <h6 class="card-subtitle mb-3 text-muted">@Model.Species</h6>
         <p class="card-text mb-1">
             <strong>Власник:</strong>
-            <a asp-page="/Owners/Info" asp-route-name="@Model.OwnerName">@Model.OwnerName</a>
+            @* Беремо ПІБ із пов'язаного об'єкта Owner *@
+            <a asp-page="/Owners/Info" asp-route-name="@Model.Owner?.FullName">@(Model.Owner?.FullName ?? "—")</a>
         </p>
         <p class="card-text mb-1">
             <strong>Дата народження:</strong> @Model.BirthDate.ToString("dd.MM.yyyy")

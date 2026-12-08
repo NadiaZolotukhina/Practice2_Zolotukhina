@@ -60,7 +60,8 @@ else
                         </td>
                         <td>@pet.Species</td>
                         <td>
-                            <a asp-page="/Owners/Info" asp-route-name="@pet.OwnerName">@pet.OwnerName</a>
+                            @* Беремо ПІБ із пов'язаного об'єкта Owner; якщо його ще не підтягнуто — показуємо «—» *@
+                            <a asp-page="/Owners/Info" asp-route-name="@pet.Owner?.FullName">@(pet.Owner?.FullName ?? "—")</a>
                         </td>
                         <td>@pet.BirthDate.ToString("dd.MM.yyyy")</td>
                         <td class="text-end">@pet.Weight.ToString("N2")</td>

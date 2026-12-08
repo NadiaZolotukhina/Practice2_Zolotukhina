@@ -1,8 +1,15 @@
+using Microsoft.EntityFrameworkCore; // Для UseSqlServer
+using VetClinic.Data; // Для AppDbContext
+
 // Створюємо будівельник вебзастосунку (завантажує конфігурацію, логування та сервер Kestrel)
 var builder = WebApplication.CreateBuilder(args);
 
 // Реєструємо сервіси Razor Pages у контейнері залежностей
 builder.Services.AddRazorPages();
+
+// Реєструємо контекст БД (один екземпляр на HTTP-запит)
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Будуємо екземпляр вебзастосунку на основі налаштованих сервісів
 var app = builder.Build();

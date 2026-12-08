@@ -29,24 +29,25 @@ public class CreateModel : PageModel
             ModelState.AddModelError("Pet.BirthDate", "Дата народження не може бути в майбутньому.");
         }
 
-        bool duplicateExists = PetStore.GetAll().Any(p =>
-            p.Name.Trim().Equals(Pet.Name.Trim(), StringComparison.OrdinalIgnoreCase) &&
-            p.OwnerName.Trim().Equals(Pet.OwnerName.Trim(), StringComparison.OrdinalIgnoreCase));
-
-        if (duplicateExists)
-        {
-            ModelState.AddModelError(string.Empty,
-                $"Пацієнт «{Pet.Name.Trim()}» у власника {Pet.OwnerName.Trim()} уже зареєстрований.");
-        }
+        // Тимчасово вимкнено до Дня 7, бо OwnerName замінили на OwnerId
+        // bool duplicateExists = PetStore.GetAll().Any(p =>
+        //     p.Name.Trim().Equals(Pet.Name.Trim(), StringComparison.OrdinalIgnoreCase) &&
+        //     p.OwnerName.Trim().Equals(Pet.OwnerName.Trim(), StringComparison.OrdinalIgnoreCase));
+        //
+        // if (duplicateExists)
+        // {
+        //     ModelState.AddModelError(string.Empty,
+        //         $"Пацієнт «{Pet.Name.Trim()}» у власника {Pet.OwnerName.Trim()} уже зареєстрований.");
+        // }
 
         if (!ModelState.IsValid)
         {
             return Page();
         }
 
-        Pet.Name = Pet.Name.Trim();
-        Pet.OwnerName = Pet.OwnerName.Trim();
-        Pet.Species = Pet.Species.Trim();
+        Pet.Name = Pet.Name.Trim(); // Прибираємо зайві пробіли з клички
+        // Pet.OwnerName = Pet.OwnerName.Trim(); // Тимчасово вимкнено до Дня 7
+        Pet.Species = Pet.Species.Trim(); // Прибираємо зайві пробіли з виду
 
         PetStore.Add(Pet);
         TempData["Message"] = $"Пацієнта «{Pet.Name}» ({Pet.Species}) успішно додано.";
