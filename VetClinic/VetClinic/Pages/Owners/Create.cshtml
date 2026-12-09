@@ -1,0 +1,43 @@
+﻿@page
+@model VetClinic.Pages.Owners.CreateModel
+@{
+    ViewData["Title"] = "Додати власника";
+}
+
+<h1 class="h3 mb-3">Додати власника</h1>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Owner.FullName" class="form-label"></label>
+                    <input asp-for="Owner.FullName" class="form-control" />
+                    <span asp-validation-for="Owner.FullName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Owner.Phone" class="form-label"></label>
+                    <input asp-for="Owner.Phone" class="form-control" placeholder="+380..." />
+                    <span asp-validation-for="Owner.Phone" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Owner.Address" class="form-label"></label>
+                <input asp-for="Owner.Address" class="form-control" />
+                <span asp-validation-for="Owner.Address" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">Зберегти</button>
+            <a asp-page="./Index" class="btn btn-outline-secondary ms-2">Скасувати</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

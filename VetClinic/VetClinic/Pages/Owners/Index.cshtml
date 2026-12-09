@@ -4,7 +4,10 @@
     ViewData["Title"] = "Власники"; // Заголовок вкладки
 }
 
-<h1 class="h3 mb-3">Власники (@Model.Rows.Count)</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Власники (@Model.Rows.Count)</h1>
+    <a asp-page="Create" class="btn btn-success">+ Додати власника</a>
+</div>
 
 <div class="table-responsive">
     <table class="table table-striped table-hover align-middle">

@@ -1,0 +1,39 @@
+@page "{id:int?}"
+@model VetClinic.Pages.Pets.DeleteModel
+@{
+    ViewData["Title"] = "Видалення пацієнта";
+}
+
+<h1 class="h3 mb-3">Видалення пацієнта</h1>
+
+@* Обов'язкове попередження за вимогами рівня 2 *@
+<div class="alert alert-danger">
+    <strong>Увага!</strong> Ви впевнені, що хочете видалити цього пацієнта? Цю дію неможливо скасувати.
+</div>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Pet.Name)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(m => m.Pet.Name)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Pet.Species)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(m => m.Pet.Species)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Pet.BirthDate)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(m => m.Pet.BirthDate)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Pet.Weight)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(m => m.Pet.Weight)</dd>
+
+            <dt class="col-sm-3">Власник</dt>
+            <dd class="col-sm-9">@(Model.Pet.Owner?.FullName ?? "—")</dd>
+        </dl>
+    </div>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="Pet.Id" />
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-page="./Index" class="btn btn-outline-secondary ms-2">Скасувати</a>
+</form>

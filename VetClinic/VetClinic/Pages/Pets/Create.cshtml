@@ -1,54 +1,57 @@
-﻿@page
+@page
 @model VetClinic.Pages.Pets.CreateModel
 @{
-    ViewData["Title"] = "Новий пацієнт";
+    ViewData["Title"] = "Додати пацієнта";
 }
 
-<h1 class="h3 mb-3">Реєстрація нового пацієнта</h1>
+<h1 class="h3 mb-3">Додати пацієнта</h1>
 
-<div class="row">
-    <div class="col-lg-6">
-        <form method="post" novalidate>
-            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+@* Оформлюємо форму у картці Bootstrap із сіткою (вимога рівня 2) *@
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-            <div class="mb-3">
-                <label asp-for="Pet.Name" class="form-label"></label> <span class="text-danger">*</span>
-                <input asp-for="Pet.Name" class="form-control" placeholder="Наприклад: Мурчик" />
-                <span asp-validation-for="Pet.Name" class="text-danger small"></span>
-            </div>
-
-            <div class="mb-3">
-                <label asp-for="Pet.Species" class="form-label"></label> <span class="text-danger">*</span>
-                <input asp-for="Pet.Species" class="form-control" list="speciesList"
-                       placeholder="Кіт, Кішка, Собака, Папуга, Кролик, Хом'як" />
-                <datalist id="speciesList">
-                    <option value="Кіт"></option>
-                    <option value="Кішка"></option>
-                    <option value="Собака"></option>
-                    <option value="Папуга"></option>
-                    <option value="Кролик"></option>
-                    <option value="Хом'як"></option>
-                </datalist>
-                <span asp-validation-for="Pet.Species" class="text-danger small"></span>
-            </div>
-
-            <div class="mb-3">
-                <label asp-for="Pet.OwnerId" class="form-label"></label> @* Тимчасово ID власника (1–3) до Дня 7 *@
-                <input asp-for="Pet.OwnerId" type="number" class="form-control" value="1" />
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Pet.Name" class="form-label"></label>
+                    <input asp-for="Pet.Name" class="form-control" />
+                    <span asp-validation-for="Pet.Name" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Pet.Species" class="form-label"></label>
+                    @* Підказка дозволених видів тварин *@
+                    <input asp-for="Pet.Species" list="speciesList" class="form-control" />
+                    <datalist id="speciesList">
+                        <option value="Кіт"></option>
+                        <option value="Кішка"></option>
+                        <option value="Собака"></option>
+                        <option value="Папуга"></option>
+                        <option value="Кролик"></option>
+                        <option value="Хом'як"></option>
+                    </datalist>
+                    <span asp-validation-for="Pet.Species" class="text-danger small"></span>
+                </div>
             </div>
 
             <div class="row">
-                <div class="col-sm-6 mb-3">
+                <div class="col-md-6 mb-3">
                     <label asp-for="Pet.BirthDate" class="form-label"></label>
                     <input asp-for="Pet.BirthDate" class="form-control" />
                     <span asp-validation-for="Pet.BirthDate" class="text-danger small"></span>
                 </div>
-
-                <div class="col-sm-6 mb-3">
-                    <label asp-for="Pet.Weight" class="form-label"></label> <span class="text-danger">*</span>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Pet.Weight" class="form-label"></label>
                     <input asp-for="Pet.Weight" type="number" step="0.01" class="form-control" />
                     <span asp-validation-for="Pet.Weight" class="text-danger small"></span>
                 </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Pet.OwnerId" class="form-label">Власник</label>
+                @* Випадаючий список власників (FullName), сформований у OnGet *@
+                <select asp-for="Pet.OwnerId" class="form-select" asp-items="ViewBag.OwnerId"></select>
+                <span asp-validation-for="Pet.OwnerId" class="text-danger small"></span>
             </div>
 
             <button type="submit" class="btn btn-success">Зберегти</button>
@@ -58,5 +61,8 @@
 </div>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+    @* Підключаємо клієнтську валідацію *@
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

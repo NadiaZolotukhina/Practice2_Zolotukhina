@@ -1,56 +1,42 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using VetClinic.Models;
+using Microsoft.AspNetCore.Mvc; // Для IActionResult і [BindProperty]
+using Microsoft.AspNetCore.Mvc.RazorPages; // Базовий клас PageModel
+using Microsoft.AspNetCore.Mvc.Rendering; // Для випадаючого списку SelectList
+using VetClinic.Data; // Контекст бази даних AppDbContext
+using VetClinic.Models; // Модель Pet
 
 namespace VetClinic.Pages.Pets;
 
 public class CreateModel : PageModel
 {
-    [BindProperty]
-    public Pet Pet { get; set; } = new()
-    {
-        BirthDate = DateTime.Today.AddMonths(-6),
-        Weight = 1.00m
-    };
+    private readonly AppDbContext _context; // З'єднання з БД
 
-    public void OnGet()
+    public CreateModel(AppDbContext context) => _context = context;
+
+    [BindProperty] // Автоматично заповнює властивість даними з форми при POST
+    public Pet Pet { get; set; } = default!;
+
+    public IActionResult OnGet()
     {
+        // Формуємо список власників: зберігаємо Id, а показуємо ПІБ (FullName)
+        ViewData["OwnerId"] = new SelectList(_context.Owners, "Id", "FullName");
+        return Page();
     }
 
-    public IActionResult OnPost()
+    public async Task<IActionResult> OnPostAsync()
     {
+        // Перевіряємо атрибути валідації ([Required], [Range], [RegularExpression])
         if (!ModelState.IsValid)
         {
+            // При помилці повторно заповнюємо випадаючий список власників
+            ViewData["OwnerId"] = new SelectList(_context.Owners, "Id", "FullName", Pet.OwnerId);
             return Page();
         }
 
-        if (Pet.BirthDate.Date > DateTime.Today)
-        {
-            ModelState.AddModelError("Pet.BirthDate", "Дата народження не може бути в майбутньому.");
-        }
+        _context.Pets.Add(Pet); // Додаємо нового пацієнта до контексту
+        await _context.SaveChangesAsync(); // Зберігаємо запис у SQL Server (INSERT)
 
-        // Тимчасово вимкнено до Дня 7, бо OwnerName замінили на OwnerId
-        // bool duplicateExists = PetStore.GetAll().Any(p =>
-        //     p.Name.Trim().Equals(Pet.Name.Trim(), StringComparison.OrdinalIgnoreCase) &&
-        //     p.OwnerName.Trim().Equals(Pet.OwnerName.Trim(), StringComparison.OrdinalIgnoreCase));
-        //
-        // if (duplicateExists)
-        // {
-        //     ModelState.AddModelError(string.Empty,
-        //         $"Пацієнт «{Pet.Name.Trim()}» у власника {Pet.OwnerName.Trim()} уже зареєстрований.");
-        // }
-
-        if (!ModelState.IsValid)
-        {
-            return Page();
-        }
-
-        Pet.Name = Pet.Name.Trim(); // Прибираємо зайві пробіли з клички
-        // Pet.OwnerName = Pet.OwnerName.Trim(); // Тимчасово вимкнено до Дня 7
-        Pet.Species = Pet.Species.Trim(); // Прибираємо зайві пробіли з виду
-
-        PetStore.Add(Pet);
-        TempData["Message"] = $"Пацієнта «{Pet.Name}» ({Pet.Species}) успішно додано.";
-        return RedirectToPage("Index");
+        // Записуємо повідомлення, яке відобразиться у _Layout.cshtml після редіректу
+        TempData["Message"] = $"Пацієнта «{Pet.Name}» успішно додано.";
+        return RedirectToPage("./Index"); // Шаблон Post-Redirect-Get
     }
 }
