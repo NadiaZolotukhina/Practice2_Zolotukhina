@@ -50,7 +50,9 @@
             <div class="mb-3">
                 <label asp-for="Pet.OwnerId" class="form-label">Власник</label>
                 @* Випадаючий список власників (FullName), сформований у OnGet *@
-                <select asp-for="Pet.OwnerId" class="form-select" asp-items="ViewBag.OwnerId"></select>
+                <select asp-for="Pet.OwnerId" class="form-select" asp-items="ViewBag.OwnerId">
+                    <option value="">-- оберіть власника --</option>
+                </select>
                 <span asp-validation-for="Pet.OwnerId" class="text-danger small"></span>
             </div>
 
