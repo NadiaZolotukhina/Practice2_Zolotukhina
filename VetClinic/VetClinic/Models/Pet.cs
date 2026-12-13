@@ -18,17 +18,20 @@ public class Pet
     [Display(Name = "Вид тварини")]
     public string Species { get; set; } = "";
 
+    [Required(ErrorMessage = "Вкажіть дату народження.")]
     [DataType(DataType.Date)] // Показувати поле дати без часу
     [DisplayFormat(DataFormatString = "{0:dd.MM.yyyy}")] // Формат дати у списках і деталях
     [Display(Name = "Дата народження")]
     public DateTime BirthDate { get; set; }
 
+    [Required(ErrorMessage = "Вкажіть вагу тварини.")]
     [Range(0.01, 150.0, ErrorMessage = "Поле «{0}» має бути від {1} до {2} кг.")]
     [Column(TypeName = "decimal(6,2)")] // Точний тип у SQL Server (до 9999.99), щоб EF Core не попереджав
     [DisplayFormat(DataFormatString = "{0:N2} кг")] // Формат ваги за варіантом № 13
     [Display(Name = "Вага")]
     public decimal Weight { get; set; }
 
+    [Required(ErrorMessage = "Оберіть власника.")]
     [Display(Name = "Власник")]
     public int OwnerId { get; set; } // Зовнішній ключ на таблицю Owners
 
